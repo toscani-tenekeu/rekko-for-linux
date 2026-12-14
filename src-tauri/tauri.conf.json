@@ -1,0 +1,72 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Rekko",
+  "mainBinaryName": "rekko",
+  "version": "0.1.0",
+  "identifier": "com.rekko.linux",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Rekko",
+        "width": 420,
+        "height": 820,
+        "minWidth": 360,
+        "minHeight": 620
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' ipc: http://ipc.localhost; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "deb",
+      "rpm"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.png"
+    ],
+    "category": "Video",
+    "shortDescription": "Screen recorder",
+    "longDescription": "A lightweight screen and sound recorder for Linux (X11 and Wayland) built with Rust, Tauri, SolidJS and GStreamer.",
+    "publisher": "toscani-tenekeu",
+    "homepage": "https://github.com/toscani-tenekeu/rekko-for-linux",
+    "license": "AGPL-3.0-or-later",
+    "linux": {
+      "deb": {
+        "depends": [
+          "gstreamer1.0-tools",
+          "gstreamer1.0-plugins-base",
+          "gstreamer1.0-plugins-good",
+          "gstreamer1.0-plugins-ugly",
+          "gstreamer1.0-libav",
+          "gstreamer1.0-pulseaudio",
+          "gstreamer1.0-pipewire",
+          "xdg-desktop-portal"
+        ],
+        "section": "video"
+      },
+      "rpm": {
+        "depends": [
+          "gstreamer1",
+          "gstreamer1-plugins-base",
+          "gstreamer1-plugins-good",
+          "gstreamer1-plugins-bad-free",
+          "pipewire-gstreamer",
+          "xdg-desktop-portal"
+        ]
+      }
+    }
+  }
+}

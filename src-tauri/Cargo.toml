@@ -1,0 +1,45 @@
+[package]
+name = "rekko-linux"
+version = "0.1.0"
+description = "Screen recorder for Linux"
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/toscani-tenekeu/rekko-for-linux"
+edition = "2021"
+rust-version = "1.85"
+
+[lib]
+name = "rekko_lib"
+crate-type = ["rlib"]
+
+[[bin]]
+name = "rekko"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2.8", features = [] }
+
+[dependencies]
+rekko-core = { path = "core" }
+tauri = { version = "2.13", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+log = "0.4"
+env_logger = "0.11"
+chrono = "0.4"
+ashpd = { version = "0.12", default-features = false, features = ["tokio"] }
+tokio = { version = "1", features = ["sync", "time", "rt", "macros"] }
+libc = "0.2"
+dirs = "6"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+base64 = "0.22"
+ureq = { version = "2", features = ["json"] }
+
+[workspace]
+members = [".", "core"]
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "unwind"
+strip = true
